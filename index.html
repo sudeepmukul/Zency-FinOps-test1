@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zency FinOps</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body> 
+
+    <header class="main-header">
+        <h1>Zency FinOps 💸</h1>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#dashboard-grid">Home</a></li>
+            <li><a href="#graphs-section">Graphs</a></li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#accounts-section">Balance</a></li>
+            <li><a href="#budgets-goals-section">Budget & Goals</a></li>
+        </ul>
+    </nav>
+    
+    <section class="dashboard-summary horizontal-cards">
+        <div class="card card-small">
+            <p class="card-label">Net Worth</p>
+            <h3 id="netWorthDisplay">$0.00</h3>
+        </div>
+        <div class="card card-small">
+            <p class="card-label">Total Assets</p>
+            <h4 id="totalAssets">$0.00</h4>
+        </div>
+        <div class="card card-small">
+            <p class="card-label">Liabilities</p>
+            <h4 id="totalLiabilities">$0.00</h4>
+        </div>
+    </section>
+
+    <main class="dashboard-grid" id="dashboard-grid">
+        <section class="forms-and-actions">
+            <div class="quick-actions">
+                <button class="btn btn-primary" id="addIncomeBtn">Add Income</button>
+                <button class="btn btn-primary" id="addExpenseBtn">Add Expense</button>
+                <button class="btn btn-primary" id="addAccountBtn">Add Account</button>
+                <button class="btn btn-primary" id="addGoalBtn">Add Goal</button>
+                <button class="btn btn-secondary" id="helpBtn">Help</button>
+            </div>
+            
+            <div class="form-container" id="formsContainer">
+                <form id="incomeForm" class="hidden-form card">
+                    <h3>Add New Income</h3>
+                    <div class="form-group">
+                        <label for="incomeAccount">Deposit to Account:</label>
+                        <select id="incomeAccount" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="incomeDate">Date:</label>
+                        <input type="date" id="incomeDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="incomeSource">Source:</label>
+                        <input type="text" id="incomeSource" placeholder="e.g., Salary, Gift" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="incomeAmount">Amount:</label>
+                        <input type="number" id="incomeAmount" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="incomeCategory">Category:</label>
+                        <select id="incomeCategory" required>
+                            <option value="Active Income">Active Income</option>
+                            <option value="Passive Income">Passive Income</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Income</button>
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                </form>
+
+                <form id="expenseForm" class="hidden-form card">
+                    <h3>Add New Expense</h3>
+                     <div class="form-group">
+                        <label for="expenseAccount">Pay from Account:</label>
+                        <select id="expenseAccount" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDate">Date:</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseVendor">Vendor/Payee:</label>
+                        <input type="text" id="expenseVendor" placeholder="e.g., Supermarket" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount:</label>
+                        <input type="number" id="expenseAmount" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseCategory">Category:</label>
+                        <select id="expenseCategory" required>
+                            <option value="Housing">Housing</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Groceries">Groceries</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Insurance">Insurance</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Dining Out">Dining Out</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Personal Care">Personal Care</option>
+                            <option value="Debt Payments">Debt Payments</option>
+                            <option value="Subscriptions">Subscriptions</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Expense</button>
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                </form>
+
+                <form id="accountForm" class="hidden-form card">
+                    <h3>Add New Account</h3>
+                    <div class="form-group">
+                        <label for="accountName">Account Name:</label>
+                        <input type="text" id="accountName" placeholder="e.g., My Checking Account" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountType">Account Type:</label>
+                        <select id="accountType" required>
+                            <option value="Checking">Checking</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Investment">Investment</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Loan">Loan</option>
+                            <option value="Mortgage">Mortgage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountBalance">Starting Balance:</label>
+                        <input type="number" id="accountBalance" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Account</button>
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                </form>
+
+                <form id="goalForm" class="hidden-form card">
+                    <h3>Add New Goal</h3>
+                    <div class="form-group">
+                        <label for="goalTitle">Title:</label>
+                        <input type="text" id="goalTitle" placeholder="e.g., New Laptop" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalTargetAmount">Target Amount:</label>
+                        <input type="number" id="goalTargetAmount" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalCurrentSaved">Amount Saved So Far:</label>
+                        <input type="number" id="goalCurrentSaved" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDeadline">Deadline:</label>
+                        <input type="date" id="goalDeadline" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Goal</button>
+                    <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="main-content-area">
+            <div class="transactions-section">
+                <div class="section-header">
+                    <h2>Recent Transactions</h2>
+                </div>
+                <ul id="transactionsList" class="transaction-list"></ul>
+                <div class="section-header" id="accounts-section">
+                    <h2>Accounts</h2>
+                </div>
+                <ul id="accountsList" class="account-list"></ul>
+            </div>
+
+            <div class="charts-section" id="graphs-section">
+                <div class="card chart-card">
+                    <h3>Spending by Category (This Month)</h3>
+                    <canvas id="spendingByCategoryChart"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h3>Budget vs. Actual (This Month)</h3>
+                    <canvas id="budgetVsActualChart"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h3>Net Worth Over Time</h3>
+                    <canvas id="netWorthOverTimeChart"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h3>Account Balances</h3>
+                    <canvas id="accountBalancesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="budgets-goals-section" id="budgets-goals-section">
+                <div class="section-header">
+                    <h2>Budgets</h2>
+                    <button class="btn btn-secondary" id="manageBudgetsBtn">Manage Budgets</button>
+                </div>
+                <div id="budgetsList" class="budgets-list"></div>
+                
+                <div class="section-header">
+                    <h2>Goals</h2>
+                </div>
+                <div id="goalsList" class="goals-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="helpModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="modal-close-btn">&times;</span>
+            <h2>Budgeting Methods</h2>
+            <p><strong>50/30/20 Rule:</strong> Divide your after-tax income into: 50% for Needs, 30% for Wants, and 20% for Savings/Debt.</p>
+            <p><strong>Zero-Based Budgeting:</strong> Every dollar has a job. Your income should equal your expenses plus savings.</p>
+        </div>
+    </div>
+    
+    <div id="manageBudgetsModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="modal-close-btn">&times;</span>
+            <h2>Manage Budgets</h2>
+            <p>Set a monthly limit for each category.</p>
+            <div id="budgetCategoriesList"></div>
+            <button class="btn btn-primary" id="saveBudgetsBtn">Save Budgets</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAhBruCkxHuFP6CzGcmIkV2RA1qguXshIk",
+            authDomain: "zency-finops.firebaseapp.com",
+            projectId: "zency-finops",
+            storageBucket: "zency-finops.appspot.com",
+            messagingSenderId: "16913054418",
+            appId: "1:16913054418:web:92b31f244c35c602960b0b",
+            measurementId: "G-S5539XKJ1L"
+        };
+      
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
